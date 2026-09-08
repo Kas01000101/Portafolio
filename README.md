@@ -1,54 +1,41 @@
 # Carla Acha Portfolio
 
-Final corrected portfolio source built with:
+Personal portfolio built with React, TypeScript, Vite, React Icons, Poppins, and custom responsive CSS.
 
-- React
-- TypeScript
-- Vite
-- Tailwind CSS
-- Poppins
-- React Icons
-- CSS / JavaScript behavior through React
-
-## Run
+## Run locally
 
 ```bash
 npm install
 npm run dev
 ```
 
-## Build
+## Production build
 
 ```bash
 npm run build
 ```
 
-## Final content decisions implemented
+## Content implemented
 
-- Header: `HOME · PROJECTS · RESEARCH · JOURNEY` only.
-- Hero: no section number.
-- Hero title: `AI ENGINEERING + ROBOTICS + RESEARCH`.
-- Academic line: `Systems Engineering Student @ UPC`.
-- Microsoft Student Ambassador appears as a photo badge with the Microsoft four-square mark.
-- Hero actions: LinkedIn icon, GitHub icon, `CONTACT`, download icon + `RESUME`.
-- Highlights begin with STEM Mentor, followed by awards grouped once by 2026 and once by 2025.
+- Header: `HOME · PROJECTS · RESEARCH · JOURNEY`.
+- Hero without section number.
+- `AI ENGINEERING + ROBOTICS + RESEARCH`.
+- `Systems Engineering Student @ UPC`.
+- Microsoft Student Ambassador badge attached to the profile area with the Microsoft four-square mark.
+- LinkedIn icon, GitHub icon, `CONTACT`, and download icon + `RESUME` actions.
+- Highlights start with STEM Mentor and then group awards by `2026` and `2025` without repeating the year for every award.
 - Award project names are intentionally omitted.
 - Programs: Aspire Leaders Program — Cohort 2 / Aspire Institute; Academia de Líderes ONU–UNI / 3rd Cohort.
-- Tech Stack: brand-style icons + technology names.
-- Projects: only ApuLab Station, Olli and EcoGrid.
-- No KallpaWarmIA.
-- Sections are numbered:
-  - 01 Projects
-  - 02 Research
-  - 03 Journey
-- Footer: `© 2026 · Designed & built by Carla Acha`.
+- Tech Stack uses technology icons plus names.
+- Projects: ApuLab Station, Olli, and EcoGrid only.
+- Sections: `01 PROJECTS`, `02 RESEARCH`, `03 JOURNEY`.
+- Minimal footer: `© 2026 · Designed & built by Carla Acha`.
 
-## Replace before publishing
+## Before publishing
 
-- Replace the CSS profile placeholder in `src/App.tsx` with Carla's real profile photo.
-- Replace project visual placeholders with real screenshots.
-- Replace Journey placeholders with real event photos.
-- Replace Research placeholders with the final paper/visual assets.
-- Update the LinkedIn URL in `src/App.tsx`.
-- Add the actual CV at `/public/Carla_Acha_CV.pdf`.
-- Replace placeholder project/paper links with real URLs.
+- Replace the profile placeholder with Carla's real photo.
+- Replace project, research, and journey placeholders with real images.
+- Replace the LinkedIn placeholder URL in `src/App.tsx`.
+- Replace the placeholder contact email in `src/App.tsx`.
+- Add the real CV as `public/Carla_Acha_CV.pdf`.
+- Replace placeholder project and paper links with final URLs.
