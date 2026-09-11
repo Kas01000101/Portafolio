@@ -33,6 +33,13 @@
   margin-top: 0 !important;
 }
 
+.profile-photo-image {
+  object-fit: cover !important;
+  object-position: center 24% !important;
+  padding: 0 !important;
+  background: #fff !important;
+}
+
 .profile-copy {
   padding-top: 0 !important;
 }
@@ -156,6 +163,15 @@
 .tech-item > span:last-child {
   font-size: 6.5px !important;
   line-height: 1.05 !important;
+}
+
+.journey-photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center;
+  background: #f4f5fa;
 }
 
 @media (max-width: 1220px) {
