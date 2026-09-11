@@ -192,15 +192,13 @@ function Hero() {
           <div className="highlights-divider" />
 
           <div className="awards-group">
-            <p className="date-label award-year">2026</p>
-            <AwardRow rank="Semi-Finalist" event="Hult Prize at UNMSM" />
-          </div>
-
-          <div className="awards-group">
             <p className="date-label award-year">2025</p>
             <AwardRow rank="1st Place" event="Hackathon del ENEISOFT" />
             <AwardRow rank="2nd Place" event="Think AI, Build Secure" />
             <AwardRow rank="2nd Place" event="Infortelgraf Peru Virtual Ideathon" />
+            <AwardRow rank="Finalist" event="IEEE Region 9 Entrepreneurship Ambassadors’ Program" />
+            <AwardRow rank="Finalist" event="Smart City Pitch Competition — 1551 UNMSM" />
+            <AwardRow rank="Semi-Finalist" event="I Hackathon WIE Next Gen Innovators" />
           </div>
         </article>
 
