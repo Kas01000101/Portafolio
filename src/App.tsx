@@ -1,4 +1,3 @@
-import { useEffect, useMemo, useState } from 'react'
 import type { IconType } from 'react-icons'
 import {
   SiCplusplus,
@@ -317,61 +316,20 @@ function Research() {
   )
 }
 
-function useJourneyCount() {
-  const [count, setCount] = useState(4)
-
-  useEffect(() => {
-    const update = () => {
-      if (window.innerWidth < 640) setCount(1)
-      else if (window.innerWidth < 900) setCount(2)
-      else if (window.innerWidth < 1200) setCount(3)
-      else setCount(4)
-    }
-    update()
-    window.addEventListener('resize', update)
-    return () => window.removeEventListener('resize', update)
-  }, [])
-
-  return count
-}
-
 function Journey() {
-  const visibleCount = useJourneyCount()
-  const [start, setStart] = useState(0)
-
-  useEffect(() => {
-    const interval = window.setInterval(() => {
-      setStart((value) => (value + 1) % journeyItems.length)
-    }, 4200)
-    return () => window.clearInterval(interval)
-  }, [])
-
-  const visible = useMemo(
-    () => Array.from({ length: visibleCount }, (_, offset) => {
-      const index = (start + offset) % journeyItems.length
-      return { ...journeyItems[index], index }
-    }),
-    [start, visibleCount],
-  )
-
   return (
     <section id="journey" className="section-shell content-section journey-section">
       <SectionHeading number="03" title="JOURNEY" subtitle="Events, programs, communities, and moments along the way." />
-      <div className="journey-grid" style={{ gridTemplateColumns: `repeat(${visibleCount}, minmax(0, 1fr))` }}>
-        {visible.map((item) => (
-          <figure className="journey-card" key={`${item.title}-${item.index}`}>
-            <div className={`journey-visual journey-visual-${(item.index % 4) + 1}`} aria-hidden="true"><span>{item.title}</span></div>
+      <div className="journey-grid journey-grid-static">
+        {journeyItems.map((item, index) => (
+          <figure className="journey-card" key={item.title}>
+            <div className={`journey-visual journey-visual-${(index % 4) + 1}`} aria-hidden="true"><span>{item.title}</span></div>
             <figcaption>
               <strong>{item.title}</strong>
               {item.subtitle && <span className="journey-subtitle">{item.subtitle}</span>}
               {item.year && <span>{item.year}</span>}
             </figcaption>
           </figure>
-        ))}
-      </div>
-      <div className="journey-dots" aria-label="Journey carousel position">
-        {journeyItems.map((item, index) => (
-          <span key={item.title} className={index === start ? 'journey-dot active' : 'journey-dot'} />
         ))}
       </div>
     </section>
