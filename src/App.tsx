@@ -19,7 +19,7 @@ import {
 import { FiDownload } from 'react-icons/fi'
 import { FaLinkedin } from 'react-icons/fa'
 
-type Project = { title: string; subtitle: string; description: string; tech: string[] }
+type Project = { title: string; subtitle: string; description: string; tech: string[]; url: string }
 type JourneyItem = { title: string; year: string }
 type StackItem = { name: string; icon: IconType; color: string }
 
@@ -29,18 +29,21 @@ const projects: Project[] = [
     subtitle: '3D Engineering Learning Game',
     description: 'Interactive engineering learning experience built around electronics, measurement, robotics, and programming challenges.',
     tech: ['TypeScript', 'Three.js', 'Supabase'],
+    url: 'https://github.com/Kas01000101/ApuLabStationGame',
   },
   {
     title: 'Olli',
-    subtitle: 'Local-First AI Workspace',
-    description: 'A local-first workspace for recording classes, transcribing audio, organizing notes, and generating AI-assisted summaries.',
-    tech: ['React', 'TypeScript', 'SQLite'],
+    subtitle: 'Local-First AI Learning Workspace',
+    description: 'Local-first AI workspace for recording classes, transcribing audio in-browser with Whisper, organizing transcripts, and using optional Gemini-powered summaries and transcript-grounded chat.',
+    tech: ['React', 'TypeScript', 'Whisper'],
+    url: 'https://github.com/Kas01000101/Olli',
   },
   {
     title: 'EcoGrid',
     subtitle: 'Hydroponic Greenhouse IoT Platform',
     description: 'A mobile and IoT platform for monitoring greenhouse conditions through sensors, historical data, and image capture.',
     tech: ['Flutter', 'ESP32', 'IoT'],
+    url: 'https://github.com/Kas01000101/EcoGridV2.1',
   },
 ]
 
@@ -176,7 +179,7 @@ function SectionHeading({ number, title, subtitle }: { number: string; title: st
 }
 
 function Projects() {
-  return <section id="projects" className="section-shell content-section"><SectionHeading number="01" title="PROJECTS" subtitle="Building technology from ideas to working systems." /><div className="project-grid">{projects.map((project, index) => <article className="project-card" key={project.title}><div className="project-image-wrap"><div className={`project-visual project-visual-${index + 1}`} aria-hidden="true"><span>{project.title}</span></div><span className="project-index">{String(index + 1).padStart(2, '0')}</span></div><div className="project-content"><h3>{project.title}</h3><p className="project-subtitle">{project.subtitle}</p><p className="project-description">{project.description}</p><div className="project-tags">{project.tech.map((tech) => <span key={tech}>{tech}</span>)}</div><a href="#" className="project-link">VIEW PROJECT ↗</a></div></article>)}</div></section>
+  return <section id="projects" className="section-shell content-section"><SectionHeading number="01" title="PROJECTS" subtitle="Building technology from ideas to working systems." /><div className="project-grid">{projects.map((project, index) => <article className="project-card" key={project.title}><div className="project-image-wrap"><div className={`project-visual project-visual-${index + 1}`} aria-hidden="true"><span>{project.title}</span></div><span className="project-index">{String(index + 1).padStart(2, '0')}</span></div><div className="project-content"><h3>{project.title}</h3><p className="project-subtitle">{project.subtitle}</p><p className="project-description">{project.description}</p><div className="project-tags">{project.tech.map((tech) => <span key={tech}>{tech}</span>)}</div><a href={project.url} className="project-link" target="_blank" rel="noreferrer">VIEW PROJECT ↗</a></div></article>)}</div></section>
 }
 
 function Research() {
