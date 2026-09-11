@@ -24,8 +24,10 @@
         };
 
         const journeyImages = {
-          'IoT Greenhouse': '/images/iot-greenhouse.jpg',
-          '1st Hackathon WIE Next Gen Innovators — WIE Peru': '/images/wie-nextgen.jpg',
+          'Hult Prize UNMSM': '/images/hult-prize-final.svg',
+          'IoT Greenhouse': '/images/iot-greenhouse-final.svg',
+          '1st Hackathon WIE Next Gen Innovators — WIE Peru': '/images/wie-nextgen-final.svg',
+          '1st STEM Christmas Fest': '/images/stem-christmas-final.svg',
         };
 
         const applyPortfolioUpdates = () => {
@@ -68,8 +70,18 @@
 
           document.querySelectorAll('.journey-card').forEach((card) => {
             const title = card.querySelector('figcaption strong')?.textContent?.trim();
+            if (!title || !journeyImages[title]) return;
+
+            const existingImage = card.querySelector('.journey-photo');
+            if (existingImage) {
+              if (existingImage.getAttribute('src') !== journeyImages[title]) {
+                existingImage.setAttribute('src', journeyImages[title]);
+              }
+              return;
+            }
+
             const visual = card.querySelector('.journey-visual');
-            if (title && visual && journeyImages[title]) {
+            if (visual) {
               const image = document.createElement('img');
               image.src = journeyImages[title];
               image.alt = `${title} event photo`;
