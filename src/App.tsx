@@ -66,7 +66,6 @@ const projects: Project[] = [
 
 const journeyItems: JourneyItem[] = [
   { title: 'Hult Prize UNMSM', year: '2026' },
-  { title: 'UNESCO Youth Hackathon' },
   { title: 'IoT Greenhouse' },
   { title: '1st Hackathon WIE Next Gen Innovators — WIE Peru', year: '2025' },
   { title: '1st STEM Christmas Fest', subtitle: 'Peruvians in STEM', year: '2025' },
