@@ -62,7 +62,6 @@ const projects: Project[] = [
 ]
 
 const journeyItems: JourneyItem[] = [
-  { title: 'Microsoft Student Ambassador', year: '2026' },
   { title: 'Futuras Líderes STEAM Summer Camp', year: '2026' },
   { title: 'Academia de Líderes ONU–UNI', year: '2026' },
   { title: 'IEEE RAS UTEC', year: '2026' },
@@ -92,17 +91,6 @@ const communities = [
   'WOMEN IN COMPUTING',
   'MENTORING IN COMPUTING',
 ]
-
-function MicrosoftMark() {
-  return (
-    <span className="microsoft-mark" aria-hidden="true">
-      <span className="ms-red" />
-      <span className="ms-green" />
-      <span className="ms-blue" />
-      <span className="ms-yellow" />
-    </span>
-  )
-}
 
 function Header() {
   const links = [
@@ -139,10 +127,6 @@ function Hero() {
                 aria-label="Profile placeholder — replace with Carla Acha's photo"
               >
                 <span>PROFILE PHOTO</span>
-              </div>
-              <div className="msa-badge">
-                <MicrosoftMark />
-                <span>Microsoft Student Ambassador</span>
               </div>
             </div>
 
