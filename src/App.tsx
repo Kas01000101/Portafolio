@@ -8,6 +8,7 @@ import {
   SiFlutter,
   SiGit,
   SiGithub,
+  SiHuggingface,
   SiNodedotjs,
   SiPython,
   SiReact,
@@ -83,6 +84,7 @@ const stack: StackItem[] = [
   { name: 'Node.js', icon: SiNodedotjs, color: '#339933' },
   { name: 'Supabase', icon: SiSupabase, color: '#3FCF8E' },
   { name: 'Git/GitHub', icon: SiGit, color: '#F05032' },
+  { name: 'Hugging Face', icon: SiHuggingface, color: '#FFD21E' },
 ]
 
 const communities = [
