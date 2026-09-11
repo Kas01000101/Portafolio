@@ -23,7 +23,12 @@
           'EcoGrid': 'https://github.com/Kas01000101/EcoGridV2.1',
         };
 
-        const applyPortfolioLinks = () => {
+        const journeyImages = {
+          'IoT Greenhouse': '/images/iot-greenhouse.jpg',
+          '1st Hackathon WIE Next Gen Innovators — WIE Peru': '/images/wie-nextgen.jpg',
+        };
+
+        const applyPortfolioUpdates = () => {
           const linkedin = document.querySelector('.social-button[aria-label="LinkedIn"]');
           if (linkedin) {
             linkedin.href = 'https://www.linkedin.com/in/carla-acha-419aa9335/';
@@ -39,9 +44,7 @@
           }
 
           const contact = document.querySelector('.contact-button');
-          if (contact) {
-            contact.href = 'mailto:carla.achainga@gmail.com';
-          }
+          if (contact) contact.href = 'mailto:carla.achainga@gmail.com';
 
           document.querySelectorAll('.project-card').forEach((card) => {
             const title = card.querySelector('h3')?.textContent?.trim();
@@ -52,17 +55,41 @@
               projectLink.rel = 'noreferrer';
             }
           });
+
+          const profilePlaceholder = document.querySelector('.profile-photo-placeholder');
+          if (profilePlaceholder) {
+            const profilePhoto = document.createElement('img');
+            profilePhoto.src = '/images/profile-photo.jpg';
+            profilePhoto.alt = 'Portrait of Carla Acha';
+            profilePhoto.className = 'profile-photo profile-photo-image';
+            profilePhoto.decoding = 'async';
+            profilePlaceholder.replaceWith(profilePhoto);
+          }
+
+          document.querySelectorAll('.journey-card').forEach((card) => {
+            const title = card.querySelector('figcaption strong')?.textContent?.trim();
+            const visual = card.querySelector('.journey-visual');
+            if (title && visual && journeyImages[title]) {
+              const image = document.createElement('img');
+              image.src = journeyImages[title];
+              image.alt = `${title} event photo`;
+              image.className = 'journey-photo';
+              image.loading = 'lazy';
+              image.decoding = 'async';
+              visual.replaceWith(image);
+            }
+          });
         };
 
         const root = document.getElementById('root');
         if (root) {
-          new MutationObserver(applyPortfolioLinks).observe(root, {
+          new MutationObserver(applyPortfolioUpdates).observe(root, {
             childList: true,
             subtree: true,
           });
         }
 
-        applyPortfolioLinks();
+        applyPortfolioUpdates();
       })();
     </script>
   </body>
