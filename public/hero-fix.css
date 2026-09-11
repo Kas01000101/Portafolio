@@ -1,0 +1,89 @@
+/* Compact desktop hero: align the portrait with the profile controls and remove excess vertical space. */
+.hero-section {
+  padding: 18px 0 20px !important;
+}
+
+.hero-grid {
+  align-items: stretch !important;
+}
+
+.profile-panel,
+.highlights-panel,
+.right-panel {
+  min-height: 0 !important;
+}
+
+.profile-panel {
+  align-items: flex-start !important;
+  padding: 16px 18px !important;
+}
+
+.profile-layout {
+  align-items: flex-start !important;
+  gap: 24px !important;
+}
+
+.profile-photo-wrap {
+  align-self: flex-start !important;
+  margin-top: 0 !important;
+}
+
+.profile-photo {
+  height: 255px !important;
+  margin-top: 0 !important;
+}
+
+.profile-copy {
+  padding-top: 0 !important;
+}
+
+.highlights-panel,
+.right-panel {
+  padding: 16px 18px !important;
+}
+
+.highlights-divider,
+.right-divider {
+  margin: 10px 0 !important;
+}
+
+.program-item + .program-item {
+  margin-top: 8px !important;
+}
+
+.tech-grid {
+  gap: 9px 7px !important;
+  margin-top: 12px !important;
+}
+
+.tech-icon-shell {
+  width: 29px !important;
+  height: 29px !important;
+  font-size: 17px !important;
+}
+
+.tech-item {
+  gap: 4px !important;
+}
+
+@media (max-width: 1220px) {
+  .highlights-panel,
+  .right-panel {
+    min-height: 0 !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-section {
+    padding: 16px 0 18px !important;
+  }
+
+  .profile-panel {
+    padding: 16px !important;
+  }
+
+  .profile-photo {
+    height: auto !important;
+    aspect-ratio: 4 / 5 !important;
+  }
+}
