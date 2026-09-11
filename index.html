@@ -13,5 +13,55 @@
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    <script>
+      (() => {
+        const projectLinks = {
+          'ApuLab Station': 'https://github.com/Kas01000101/ApuLabStationGame',
+          'Olli': 'https://github.com/Kas01000101/Olli',
+          'EcoGrid': 'https://github.com/Kas01000101/EcoGridV2.1',
+        };
+
+        const applyPortfolioLinks = () => {
+          const linkedin = document.querySelector('.social-button[aria-label="LinkedIn"]');
+          if (linkedin) {
+            linkedin.href = 'https://www.linkedin.com/in/carla-acha-419aa9335/';
+            linkedin.target = '_blank';
+            linkedin.rel = 'noreferrer';
+          }
+
+          const github = document.querySelector('.social-button[aria-label="GitHub"]');
+          if (github) {
+            github.href = 'https://github.com/Kas01000101';
+            github.target = '_blank';
+            github.rel = 'noreferrer';
+          }
+
+          const contact = document.querySelector('.contact-button');
+          if (contact) {
+            contact.href = 'mailto:carla.achainga@gmail.com';
+          }
+
+          document.querySelectorAll('.project-card').forEach((card) => {
+            const title = card.querySelector('h3')?.textContent?.trim();
+            const projectLink = card.querySelector('.project-link');
+            if (title && projectLink && projectLinks[title]) {
+              projectLink.href = projectLinks[title];
+              projectLink.target = '_blank';
+              projectLink.rel = 'noreferrer';
+            }
+          });
+        };
+
+        const root = document.getElementById('root');
+        if (root) {
+          new MutationObserver(applyPortfolioLinks).observe(root, {
+            childList: true,
+            subtree: true,
+          });
+        }
+
+        applyPortfolioLinks();
+      })();
+    </script>
   </body>
 </html>
