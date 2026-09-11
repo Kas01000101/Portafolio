@@ -9,7 +9,6 @@ import {
   SiGit,
   SiGithub,
   SiGooglecloud,
-  SiLinkedin,
   SiNodedotjs,
   SiPython,
   SiReact,
@@ -18,6 +17,7 @@ import {
   SiVite,
 } from 'react-icons/si'
 import { FiDownload } from 'react-icons/fi'
+import { FaLinkedin } from 'react-icons/fa'
 
 type Project = { title: string; subtitle: string; description: string; tech: string[] }
 type JourneyItem = { title: string; year: string }
@@ -96,10 +96,31 @@ function Hero() {
               <p className="student-line">Systems Engineering Student @ UPC</p>
               <p className="profile-bio">I build intelligent systems, interactive tools, and research-driven technology at the intersection of AI, robotics, and engineering.</p>
               <div className="hero-actions">
-                <a href="https://www.linkedin.com/in/replace-with-profile" className="social-button" aria-label="LinkedIn" target="_blank" rel="noreferrer"><SiLinkedin /></a>
-                <a href="https://github.com/Kas01000101" className="social-button" aria-label="GitHub" target="_blank" rel="noreferrer"><SiGithub /></a>
-                <a href="mailto:replace-with-email@example.com" className="contact-button">CONTACT</a>
-                <a href="/Carla_Acha_CV.pdf" download className="resume-button"><FiDownload aria-hidden="true" /><span>RESUME</span></a>
+                <a
+                  href="https://www.linkedin.com/in/replace-with-profile"
+                  className="social-button"
+                  aria-label="LinkedIn"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <FaLinkedin />
+                </a>
+                <a
+                  href="https://github.com/Kas01000101"
+                  className="social-button"
+                  aria-label="GitHub"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <SiGithub />
+                </a>
+                <a href="mailto:replace-with-email@example.com" className="contact-button">
+                  CONTACT
+                </a>
+                <a href="/Carla_Acha_CV.pdf" download className="resume-button">
+                  <FiDownload aria-hidden="true" />
+                  <span>RESUME</span>
+                </a>
               </div>
             </div>
           </div>
