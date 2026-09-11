@@ -8,13 +8,11 @@ import {
   SiFlutter,
   SiGit,
   SiGithub,
-  SiGooglecloud,
   SiNodedotjs,
   SiPython,
   SiReact,
   SiSupabase,
   SiTypescript,
-  SiVite,
 } from 'react-icons/si'
 import { FiDownload } from 'react-icons/fi'
 import { FaLinkedin } from 'react-icons/fa'
@@ -85,9 +83,7 @@ const stack: StackItem[] = [
   { name: 'Flutter', icon: SiFlutter, color: '#02569B' },
   { name: 'Node.js', icon: SiNodedotjs, color: '#339933' },
   { name: 'Supabase', icon: SiSupabase, color: '#3FCF8E' },
-  { name: 'Google Cloud', icon: SiGooglecloud, color: '#4285F4' },
   { name: 'Git/GitHub', icon: SiGit, color: '#F05032' },
-  { name: 'Vite', icon: SiVite, color: '#646CFF' },
 ]
 
 const communities = [
@@ -189,7 +185,7 @@ function Hero() {
             <p className="item-title">Futuras Líderes STEAM Summer Camp 2026</p>
             <p className="item-meta">Mujeres Digitales — Women&apos;s Community</p>
             <p className="mentor-copy">
-              Mentored 100+ students through hands-on workshops in AI, no-code, chatbot creation, and digital prototyping.
+              Mentored 15+ students in Cusco through hands-on workshops in AI, no-code, chatbot creation, and digital prototyping.
             </p>
           </div>
 
@@ -243,7 +239,6 @@ function Hero() {
 
 function CommunitiesMarquee() {
   const repeated = [...communities, ...communities, ...communities]
-
   return (
     <div className="communities-marquee" aria-label="Communities">
       <div className="communities-track">
@@ -273,32 +268,20 @@ function SectionHeading({ number, title, subtitle }: { number: string; title: st
 function Projects() {
   return (
     <section id="projects" className="section-shell content-section">
-      <SectionHeading
-        number="01"
-        title="PROJECTS"
-        subtitle="Building technology from ideas to working systems."
-      />
-
+      <SectionHeading number="01" title="PROJECTS" subtitle="Building technology from ideas to working systems." />
       <div className="project-grid">
         {projects.map((project, index) => (
           <article className="project-card" key={project.title}>
             <div className="project-image-wrap">
-              <div className={`project-visual project-visual-${index + 1}`} aria-hidden="true">
-                <span>{project.title}</span>
-              </div>
+              <div className={`project-visual project-visual-${index + 1}`} aria-hidden="true"><span>{project.title}</span></div>
               <span className="project-index">{String(index + 1).padStart(2, '0')}</span>
             </div>
-
             <div className="project-content">
               <h3>{project.title}</h3>
               <p className="project-subtitle">{project.subtitle}</p>
               <p className="project-description">{project.description}</p>
-              <div className="project-tags">
-                {project.tech.map((tech) => <span key={tech}>{tech}</span>)}
-              </div>
-              <a href={project.url} className="project-link" target="_blank" rel="noreferrer">
-                VIEW PROJECT ↗
-              </a>
+              <div className="project-tags">{project.tech.map((tech) => <span key={tech}>{tech}</span>)}</div>
+              <a href={project.url} className="project-link" target="_blank" rel="noreferrer">VIEW PROJECT ↗</a>
             </div>
           </article>
         ))}
@@ -315,13 +298,11 @@ function Research() {
         title="RESEARCH"
         subtitle="Researching how technology can support learning and human-centered engineering."
       />
-
       <article className="paper-card research-card">
         <div className="research-paper-image research-placeholder" aria-hidden="true">
           <span>IAC 2026</span>
           <small>PAPER PREVIEW</small>
         </div>
-
         <div className="research-copy">
           <span className="accepted-badge">ACCEPTED · IAC 2026</span>
           <h3>Gamified Space Education to Foster Early STEM Engagement in Girls: The ApuLab Educational Game</h3>
@@ -331,10 +312,7 @@ function Research() {
           </p>
           <a href="#" className="research-button">READ PAPER ↗</a>
         </div>
-
-        <div className="research-feature-image research-feature-placeholder" aria-hidden="true">
-          <span>RESEARCH VISUAL</span>
-        </div>
+        <div className="research-feature-image research-feature-placeholder" aria-hidden="true"><span>RESEARCH VISUAL</span></div>
       </article>
     </section>
   )
@@ -350,7 +328,6 @@ function useJourneyCount() {
       else if (window.innerWidth < 1200) setCount(3)
       else setCount(4)
     }
-
     update()
     window.addEventListener('resize', update)
     return () => window.removeEventListener('resize', update)
@@ -367,7 +344,6 @@ function Journey() {
     const interval = window.setInterval(() => {
       setStart((value) => (value + 1) % journeyItems.length)
     }, 4200)
-
     return () => window.clearInterval(interval)
   }, [])
 
@@ -381,21 +357,11 @@ function Journey() {
 
   return (
     <section id="journey" className="section-shell content-section journey-section">
-      <SectionHeading
-        number="03"
-        title="JOURNEY"
-        subtitle="Events, programs, communities, and moments along the way."
-      />
-
-      <div
-        className="journey-grid"
-        style={{ gridTemplateColumns: `repeat(${visibleCount}, minmax(0, 1fr))` }}
-      >
+      <SectionHeading number="03" title="JOURNEY" subtitle="Events, programs, communities, and moments along the way." />
+      <div className="journey-grid" style={{ gridTemplateColumns: `repeat(${visibleCount}, minmax(0, 1fr))` }}>
         {visible.map((item) => (
           <figure className="journey-card" key={`${item.title}-${item.index}`}>
-            <div className={`journey-visual journey-visual-${(item.index % 4) + 1}`} aria-hidden="true">
-              <span>{item.title}</span>
-            </div>
+            <div className={`journey-visual journey-visual-${(item.index % 4) + 1}`} aria-hidden="true"><span>{item.title}</span></div>
             <figcaption>
               <strong>{item.title}</strong>
               {item.subtitle && <span className="journey-subtitle">{item.subtitle}</span>}
@@ -404,13 +370,9 @@ function Journey() {
           </figure>
         ))}
       </div>
-
       <div className="journey-dots" aria-label="Journey carousel position">
         {journeyItems.map((item, index) => (
-          <span
-            key={item.title}
-            className={index === start ? 'journey-dot active' : 'journey-dot'}
-          />
+          <span key={item.title} className={index === start ? 'journey-dot active' : 'journey-dot'} />
         ))}
       </div>
     </section>
