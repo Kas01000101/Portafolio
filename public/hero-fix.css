@@ -174,10 +174,19 @@
   background: #f4f5fa;
 }
 
+/* Journey is a fixed set of four cards, not a carousel. */
+.journey-grid-static {
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+}
+
 @media (max-width: 1220px) {
   .highlights-panel,
   .right-panel {
     min-height: 0 !important;
+  }
+
+  .journey-grid-static {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   }
 }
 
@@ -197,5 +206,9 @@
 
   .hero-actions {
     flex-wrap: wrap !important;
+  }
+
+  .journey-grid-static {
+    grid-template-columns: 1fr !important;
   }
 }
