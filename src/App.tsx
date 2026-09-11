@@ -182,8 +182,8 @@ function Hero() {
           <div className="highlight-mentor">
             <p className="date-label">FEB — MAY 2026</p>
             <h3>STEM Mentor</h3>
-            <p className="item-title">Futuras Líderes STEAM Summer Camp 2026</p>
-            <p className="item-meta">Mujeres Digitales — Women&apos;s Community</p>
+            <p className="item-title">Future STEAM Leaders Summer Camp 2026</p>
+            <p className="item-meta">Digital Women — Women&apos;s Community</p>
             <p className="mentor-copy">
               Mentored 15+ students through hands-on workshops in AI, no-code, chatbot creation, and digital prototyping.
             </p>
@@ -193,7 +193,7 @@ function Hero() {
 
           <div className="awards-group">
             <p className="date-label award-year">2025</p>
-            <AwardRow rank="1st Place" event="Hackathon del ENEISOFT" />
+            <AwardRow rank="1st Place" event="ENEISOFT Hackathon" />
             <AwardRow rank="2nd Place" event="Think AI, Build Secure" />
             <AwardRow rank="2nd Place" event="Infortelgraf Peru Virtual Ideathon" />
             <AwardRow rank="Finalist" event="IEEE Region 9 Entrepreneurship Ambassadors’ Program" />
@@ -211,7 +211,7 @@ function Hero() {
               <p>Aspire Institute</p>
             </div>
             <div className="program-item">
-              <h3>Academia de Líderes ONU–UNI</h3>
+              <h3>UN–UNI Leadership Academy</h3>
               <p>3rd Cohort</p>
             </div>
           </section>
