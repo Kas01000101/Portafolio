@@ -1,3 +1,4 @@
+import { useEffect, useState, type CSSProperties } from 'react'
 import type { IconType } from 'react-icons'
 import {
   SiCplusplus,
@@ -29,7 +30,7 @@ type JourneyItem = {
   title: string
   year?: string
   subtitle?: string
-  image: string
+  imageData: string
   imagePosition?: string
 }
 
@@ -70,25 +71,25 @@ const journeyItems: JourneyItem[] = [
   {
     title: 'Hult Prize UNMSM',
     year: '2026',
-    image: '/images/hult-prize.webp',
+    imageData: '/images/hult-prize-hq.b64.txt',
     imagePosition: 'center',
   },
   {
     title: 'IoT Greenhouse',
-    image: '/images/iot-greenhouse.webp',
+    imageData: '/images/iot-greenhouse-hq.b64.txt',
     imagePosition: 'center',
   },
   {
     title: '1st Hackathon WIE Next Gen Innovators — WIE Peru',
     year: '2025',
-    image: '/images/wie-nextgen.webp',
+    imageData: '/images/wie-nextgen-hq.b64.txt',
     imagePosition: 'center',
   },
   {
     title: '1st STEM Christmas Fest',
     subtitle: 'Peruvians in STEM',
     year: '2025',
-    image: '/images/stem-christmas.webp',
+    imageData: '/images/stem-christmas-hq.b64.txt',
     imagePosition: 'center',
   },
 ]
@@ -114,6 +115,55 @@ const communities = [
   'WOMEN IN COMPUTING',
   'MENTORING IN COMPUTING',
 ]
+
+function Base64Image({
+  source,
+  alt,
+  className,
+  style,
+}: {
+  source: string
+  alt: string
+  className?: string
+  style?: CSSProperties
+}) {
+  const [src, setSrc] = useState('')
+
+  useEffect(() => {
+    let cancelled = false
+
+    fetch(source, { cache: 'force-cache' })
+      .then((response) => {
+        if (!response.ok) throw new Error(`Image data failed: ${source}`)
+        return response.text()
+      })
+      .then((base64) => {
+        if (!cancelled) setSrc(`data:image/webp;base64,${base64.trim()}`)
+      })
+      .catch(() => {
+        if (!cancelled) setSrc('')
+      })
+
+    return () => {
+      cancelled = true
+    }
+  }, [source])
+
+  if (!src) {
+    return <div className={`${className ?? ''} journey-photo-loading`} role="img" aria-label={alt} />
+  }
+
+  return (
+    <img
+      src={src}
+      alt={alt}
+      className={className}
+      style={style}
+      loading="eager"
+      decoding="async"
+    />
+  )
+}
 
 function Header() {
   const links = [
@@ -344,12 +394,10 @@ function Journey() {
       <div className="journey-grid journey-grid-static">
         {journeyItems.map((item) => (
           <figure className="journey-card" key={item.title}>
-            <img
+            <Base64Image
               className="journey-photo"
-              src={item.image}
+              source={item.imageData}
               alt={`${item.title} event photo`}
-              loading="lazy"
-              decoding="async"
               style={{ objectPosition: item.imagePosition ?? 'center' }}
             />
             <figcaption>
