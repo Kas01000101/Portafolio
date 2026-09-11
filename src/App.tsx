@@ -211,7 +211,7 @@ function Hero() {
               <p>Aspire Institute</p>
             </div>
             <div className="program-item">
-              <h3>UN–UNI Leadership Academy</h3>
+              <h3>ONU - UNI</h3>
               <p>3rd Cohort</p>
             </div>
           </section>
