@@ -1,4 +1,4 @@
-import { useEffect, type MouseEvent } from 'react'
+import { useEffect, useRef, useState, type MouseEvent } from 'react'
 import type { IconType } from 'react-icons'
 import {
   SiCplusplus,
@@ -15,7 +15,7 @@ import {
   SiSupabase,
   SiTypescript,
 } from 'react-icons/si'
-import { FiDownload } from 'react-icons/fi'
+import { FiDownload, FiPlay, FiX } from 'react-icons/fi'
 import { FaLinkedin } from 'react-icons/fa'
 
 type Project = {
@@ -321,9 +321,30 @@ function SectionHeading({ number, title, subtitle }: { number: string; title: st
 }
 
 function Projects() {
+  const [videoOpen, setVideoOpen] = useState(false)
+  const videoDialog = useRef<HTMLDialogElement>(null)
+  useEffect(() => {
+    if (!videoOpen) return
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    videoDialog.current?.showModal()
+    return () => { document.body.style.overflow = previousOverflow }
+  }, [videoOpen])
   return (
     <section id="projects" className="section-shell content-section">
       <SectionHeading number="01" title="PROJECTS" subtitle="Building technology from ideas to working systems." />
+      <dialog className="project-video-dialog" ref={videoDialog} aria-labelledby="apulab-video-title"
+        onClose={() => setVideoOpen(false)}
+        onClick={(event) => { if (event.target === event.currentTarget) videoDialog.current?.close() }}>
+        <div className="project-video-heading">
+          <h3 id="apulab-video-title">ApuLab Station — Demo</h3>
+          <button type="button" className="video-close" aria-label="Close video" onClick={() => videoDialog.current?.close()}><FiX aria-hidden="true" /></button>
+        </div>
+        {videoOpen && <video controls playsInline preload="metadata" aria-label="ApuLab Station demo video">
+          <source src="/videos/apulab-demo.mp4" type="video/mp4" />
+          Your browser does not support video playback.
+        </video>}
+      </dialog>
       <div className="project-grid">
         {projects.map((project, index) => (
           <article className="project-card" key={project.title}>
@@ -339,6 +360,7 @@ function Projects() {
               ) : (
                 <div className={`project-visual project-visual-${index + 1}`} aria-hidden="true"><span>{project.title}</span></div>
               )}
+              {project.title === 'ApuLab Station' && <button type="button" className="project-video-button" aria-label="Watch ApuLab Station video" onClick={() => setVideoOpen(true)}><FiPlay aria-hidden="true" /><span>Watch demo</span></button>}
               <span className="project-index">{String(index + 1).padStart(2, '0')}</span>
             </div>
             <div className="project-content">
