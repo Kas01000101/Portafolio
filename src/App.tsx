@@ -50,7 +50,7 @@ const projects: Project[] = [
       'Interactive engineering learning experience built around electronics, measurement, robotics, and programming challenges.',
     tech: ['TypeScript', 'Three.js', 'Supabase'],
     url: 'https://github.com/Kas01000101/ApuLabStationGame',
-    image: '/images/project-apulab-station-hd.png',
+    image: '/images/project-apulab-station-hd.webp',
     imageAlt: 'ApuLab Station game menu screen',
   },
   {
@@ -68,7 +68,7 @@ const projects: Project[] = [
       'A mobile and IoT platform for monitoring greenhouse conditions through sensors, historical data, and image capture.',
     tech: ['Flutter', 'ESP32', 'IoT'],
     url: 'https://github.com/Kas01000101/EcoGridV2.1',
-    image: '/images/project-ecogrid-green-login.png',
+    image: '/images/project-ecogrid-green-login.webp',
     imageAlt: 'EcoGrid login screen and greenhouse system',
   },
 ]
@@ -77,27 +77,27 @@ const journeyItems: JourneyItem[] = [
   {
     title: 'Hult Prize UNMSM',
     year: '2026',
-    image: '/images/journey-hult-prize-new.png',
+    image: '/images/journey-hult-prize-new.webp',
     imagePosition: 'center 48%',
   },
   {
     title: 'IoT Greenhouse',
     year: '2026',
-    image: '/images/journey-iot-greenhouse.jpeg',
+    image: '/images/journey-iot-greenhouse.webp',
     imagePosition: 'center',
   },
   {
     title: 'WIE NextGen Innovators',
     subtitle: '1st Hackathon - WIE Peru',
     year: '2025',
-    image: '/images/journey-wie-nextgen.jpeg',
+    image: '/images/journey-wie-nextgen.webp',
     imagePosition: 'center',
   },
   {
     title: '1st STEM Christmas Fest',
     subtitle: 'Peruvians in STEM',
     year: '2025',
-    image: '/images/journey-stem-christmas.jpeg',
+    image: '/images/journey-stem-christmas.webp',
     imagePosition: 'center',
   },
 ]
@@ -137,12 +137,13 @@ const getSectionRoute = (path: string) =>
 const getSectionRouteById = (sectionId: string) =>
   sectionRoutes.find((route) => route.sectionId === sectionId)
 
-const scrollToSection = (sectionId: string, behavior: ScrollBehavior = 'smooth') => {
+const scrollToSection = (sectionId: string, behavior: ScrollBehavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth') => {
   document.getElementById(sectionId)?.scrollIntoView({ behavior, block: 'start' })
 }
 
 function Header() {
   const handleSectionClick = (event: MouseEvent<HTMLAnchorElement>, path: string, sectionId: string) => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
     event.preventDefault()
     scrollToSection(sectionId)
     window.history.pushState(null, '', path)
@@ -183,6 +184,7 @@ function Hero() {
                 src="/images/profile-photo.webp"
                 alt="Portrait of Carla Acha"
                 className="profile-photo profile-photo-image"
+                fetchPriority="high"
                 decoding="async"
               />
             </div>
@@ -329,7 +331,7 @@ function Projects() {
                   className="project-image"
                   src={project.image}
                   alt={project.imageAlt ?? `${project.title} preview`}
-                  loading="eager"
+                  loading="lazy"
                   decoding="async"
                 />
               ) : (
