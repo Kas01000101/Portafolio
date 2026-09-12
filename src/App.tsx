@@ -1,4 +1,4 @@
-import { useEffect, useState, type CSSProperties } from 'react'
+import { useEffect, type MouseEvent } from 'react'
 import type { IconType } from 'react-icons'
 import {
   SiCplusplus,
@@ -24,13 +24,15 @@ type Project = {
   description: string
   tech: string[]
   url: string
+  image?: string
+  imageAlt?: string
 }
 
 type JourneyItem = {
   title: string
   year?: string
   subtitle?: string
-  imageData: string
+  image: string
   imagePosition?: string
 }
 
@@ -48,6 +50,8 @@ const projects: Project[] = [
       'Interactive engineering learning experience built around electronics, measurement, robotics, and programming challenges.',
     tech: ['TypeScript', 'Three.js', 'Supabase'],
     url: 'https://github.com/Kas01000101/ApuLabStationGame',
+    image: '/images/project-apulab-station-hd.png',
+    imageAlt: 'ApuLab Station game menu screen',
   },
   {
     title: 'Olli',
@@ -64,6 +68,8 @@ const projects: Project[] = [
       'A mobile and IoT platform for monitoring greenhouse conditions through sensors, historical data, and image capture.',
     tech: ['Flutter', 'ESP32', 'IoT'],
     url: 'https://github.com/Kas01000101/EcoGridV2.1',
+    image: '/images/project-ecogrid-green-login.png',
+    imageAlt: 'EcoGrid login screen and greenhouse system',
   },
 ]
 
@@ -71,25 +77,27 @@ const journeyItems: JourneyItem[] = [
   {
     title: 'Hult Prize UNMSM',
     year: '2026',
-    imageData: '/images/hult-prize-hq.b64.txt',
-    imagePosition: 'center',
+    image: '/images/journey-hult-prize-new.png',
+    imagePosition: 'center 48%',
   },
   {
     title: 'IoT Greenhouse',
-    imageData: '/images/iot-greenhouse-hq.b64.txt',
+    year: '2026',
+    image: '/images/journey-iot-greenhouse.jpeg',
     imagePosition: 'center',
   },
   {
-    title: '1st Hackathon WIE Next Gen Innovators — WIE Peru',
+    title: 'WIE NextGen Innovators',
+    subtitle: '1st Hackathon - WIE Peru',
     year: '2025',
-    imageData: '/images/wie-nextgen-hq.b64.txt',
+    image: '/images/journey-wie-nextgen.jpeg',
     imagePosition: 'center',
   },
   {
     title: '1st STEM Christmas Fest',
     subtitle: 'Peruvians in STEM',
     year: '2025',
-    imageData: '/images/stem-christmas-hq.b64.txt',
+    image: '/images/journey-stem-christmas.jpeg',
     imagePosition: 'center',
   },
 ]
@@ -116,68 +124,37 @@ const communities = [
   'MENTORING IN COMPUTING',
 ]
 
-function Base64Image({
-  source,
-  alt,
-  className,
-  style,
-}: {
-  source: string
-  alt: string
-  className?: string
-  style?: CSSProperties
-}) {
-  const [src, setSrc] = useState('')
+const sectionRoutes = [
+  { label: 'HOME', path: '/Home', sectionId: 'home' },
+  { label: 'PROJECTS', path: '/Projects', sectionId: 'projects' },
+  { label: 'RESEARCH', path: '/Research', sectionId: 'research' },
+  { label: 'JOURNEY', path: '/Journey', sectionId: 'journey' },
+]
 
-  useEffect(() => {
-    let cancelled = false
+const getSectionRoute = (path: string) =>
+  sectionRoutes.find((route) => route.path.toLowerCase() === path.toLowerCase())
 
-    fetch(source, { cache: 'force-cache' })
-      .then((response) => {
-        if (!response.ok) throw new Error(`Image data failed: ${source}`)
-        return response.text()
-      })
-      .then((base64) => {
-        if (!cancelled) setSrc(`data:image/webp;base64,${base64.trim()}`)
-      })
-      .catch(() => {
-        if (!cancelled) setSrc('')
-      })
+const getSectionRouteById = (sectionId: string) =>
+  sectionRoutes.find((route) => route.sectionId === sectionId)
 
-    return () => {
-      cancelled = true
-    }
-  }, [source])
-
-  if (!src) {
-    return <div className={`${className ?? ''} journey-photo-loading`} role="img" aria-label={alt} />
-  }
-
-  return (
-    <img
-      src={src}
-      alt={alt}
-      className={className}
-      style={style}
-      loading="eager"
-      decoding="async"
-    />
-  )
+const scrollToSection = (sectionId: string, behavior: ScrollBehavior = 'smooth') => {
+  document.getElementById(sectionId)?.scrollIntoView({ behavior, block: 'start' })
 }
 
 function Header() {
-  const links = [
-    ['HOME', '#home'],
-    ['PROJECTS', '#projects'],
-    ['RESEARCH', '#research'],
-    ['JOURNEY', '#journey'],
-  ]
+  const handleSectionClick = (event: MouseEvent<HTMLAnchorElement>, path: string, sectionId: string) => {
+    event.preventDefault()
+    scrollToSection(sectionId)
+    window.history.pushState(null, '', path)
+  }
 
   return (
     <header className="site-header">
       <nav className="site-nav" aria-label="Primary navigation">
-        {links.map(([label, href]) => (
-          <a key={label} href={href}>{label}</a>
+        {sectionRoutes.map(({ label, path, sectionId }) => (
+          <a key={label} href={path} onClick={(event) => handleSectionClick(event, path, sectionId)}>
+            {label}
+          </a>
         ))}
       </nav>
     </header>
@@ -216,7 +193,7 @@ function Hero() {
               <p className="role-pill">AI ENGINEERING + ROBOTICS + RESEARCH</p>
               <p className="student-line">Systems Engineering Student @ UPC</p>
               <p className="profile-bio">
-                I build intelligent systems, interactive tools, and research-driven technology at the intersection of AI, robotics, and engineering.
+                I build AI-driven systems, intelligent software, and robotics solutions that move from research and experimentation to real-world implementation.
               </p>
 
               <div className="hero-actions">
@@ -239,7 +216,12 @@ function Hero() {
                   <SiGithub />
                 </a>
                 <a href="mailto:carla.achainga@gmail.com" className="contact-button">CONTACT</a>
-                <a href="/Carla_Acha_CV.pdf" download className="resume-button">
+                <a
+                  href="https://drive.google.com/file/d/1W3ZtjhvnLNwBCaHZMCCrHKQZKWmgwDif/view?usp=sharing"
+                  className="resume-button"
+                  target="_blank"
+                  rel="noreferrer"
+                >
                   <FiDownload aria-hidden="true" />
                   <span>RESUME</span>
                 </a>
@@ -282,8 +264,8 @@ function Hero() {
               <p>Aspire Institute</p>
             </div>
             <div className="program-item">
-              <h3>ONU - UNI</h3>
-              <p>3rd Cohort</p>
+              <h3>UNI-ONU Leadership Academy</h3>
+              <p>3rd Cohort, Sesquicentennial Edition · 2026-2027</p>
             </div>
           </section>
 
@@ -342,7 +324,17 @@ function Projects() {
         {projects.map((project, index) => (
           <article className="project-card" key={project.title}>
             <div className="project-image-wrap">
-              <div className={`project-visual project-visual-${index + 1}`} aria-hidden="true"><span>{project.title}</span></div>
+              {project.image ? (
+                <img
+                  className="project-image"
+                  src={project.image}
+                  alt={project.imageAlt ?? `${project.title} preview`}
+                  loading="eager"
+                  decoding="async"
+                />
+              ) : (
+                <div className={`project-visual project-visual-${index + 1}`} aria-hidden="true"><span>{project.title}</span></div>
+              )}
               <span className="project-index">{String(index + 1).padStart(2, '0')}</span>
             </div>
             <div className="project-content">
@@ -394,10 +386,12 @@ function Journey() {
       <div className="journey-grid journey-grid-static">
         {journeyItems.map((item) => (
           <figure className="journey-card" key={item.title}>
-            <Base64Image
+            <img
               className="journey-photo"
-              source={item.imageData}
+              src={item.image}
               alt={`${item.title} event photo`}
+              loading="lazy"
+              decoding="async"
               style={{ objectPosition: item.imagePosition ?? 'center' }}
             />
             <figcaption>
@@ -417,6 +411,31 @@ function Footer() {
 }
 
 export default function App() {
+  useEffect(() => {
+    const syncSectionFromPath = () => {
+      const route = getSectionRoute(window.location.pathname)
+
+      if (route) {
+        window.requestAnimationFrame(() => scrollToSection(route.sectionId, 'auto'))
+        return
+      }
+
+      const hashSectionId = window.location.hash.slice(1)
+      const hashRoute = getSectionRouteById(hashSectionId)
+      if (!hashRoute) return
+
+      window.requestAnimationFrame(() => {
+        scrollToSection(hashRoute.sectionId, 'auto')
+        window.history.replaceState(null, '', hashRoute.path)
+      })
+    }
+
+    syncSectionFromPath()
+    window.addEventListener('popstate', syncSectionFromPath)
+
+    return () => window.removeEventListener('popstate', syncSectionFromPath)
+  }, [])
+
   return (
     <div className="app-shell">
       <Header />
