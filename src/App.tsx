@@ -242,7 +242,7 @@ function Hero() {
             <p className="item-title">Future STEAM Leaders Summer Camp 2026</p>
             <p className="item-meta">Digital Women — Women&apos;s Community</p>
             <p className="mentor-copy">
-              Mentored 15+ students through hands-on workshops in AI, no-code, chatbot creation, and digital prototyping.
+              Mentored 10+ students through hands-on workshops in AI, no-code, chatbot creation, and digital prototyping.
             </p>
           </div>
 
