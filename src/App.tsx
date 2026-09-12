@@ -60,6 +60,8 @@ const projects: Project[] = [
       'Local-first AI workspace for recording classes, transcribing audio in-browser with Whisper, organizing transcripts, and using optional Gemini-powered summaries and transcript-grounded chat.',
     tech: ['React', 'TypeScript', 'Whisper'],
     url: 'https://github.com/Kas01000101/Olli',
+    image: '/images/project-olli.webp',
+    imageAlt: 'Olli local workspace sign-in screen',
   },
   {
     title: 'EcoGrid',
