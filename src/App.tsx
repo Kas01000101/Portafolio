@@ -219,7 +219,7 @@ function Hero() {
                 >
                   <SiGithub />
                 </a>
-                <a href="mailto:carla.achainga@gmail.com" className="contact-button">CONTACT</a>
+                <a href="mailto:carlaacha.iii@gmail.com" className="contact-button">CONTACT</a>
                 <a
                   href="https://drive.google.com/file/d/1W3ZtjhvnLNwBCaHZMCCrHKQZKWmgwDif/view?usp=sharing"
                   className="resume-button"
