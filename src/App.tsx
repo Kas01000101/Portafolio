@@ -221,7 +221,7 @@ function Hero() {
                 </a>
                 <a href="mailto:carlaacha.iii@gmail.com" className="contact-button">CONTACT</a>
                 <a
-                  href="https://drive.google.com/file/d/1W3ZtjhvnLNwBCaHZMCCrHKQZKWmgwDif/view?usp=sharing"
+                  href="https://drive.google.com/file/d/1ORVOsF6phy5wem-DqvDmjezC22Y-xJpJ/view?usp=sharing"
                   className="resume-button"
                   target="_blank"
                   rel="noreferrer"
