@@ -184,7 +184,7 @@ function Hero() {
               <span className="tape" aria-hidden="true" />
               <img
                 src="/images/profile-photo.webp"
-                alt="Portrait of Carla Acha"
+                alt="Portrait of Carla del Rosario Acha"
                 className="profile-photo profile-photo-image"
                 fetchPriority="high"
                 decoding="async"
@@ -193,7 +193,7 @@ function Hero() {
 
             <div className="profile-copy">
               <p className="eyebrow">HELLO, I&apos;M</p>
-              <h1>Carla Acha</h1>
+              <h1>Carla del Rosario Acha</h1>
               <p className="role-pill">AI ENGINEERING + ROBOTICS + RESEARCH</p>
               <p className="student-line">Systems Engineering Student @ UPC</p>
               <p className="profile-bio">
@@ -433,7 +433,7 @@ function Journey() {
 }
 
 function Footer() {
-  return <footer className="section-shell site-footer">© 2026 · Designed &amp; built by Carla Acha</footer>
+  return <footer className="section-shell site-footer">© 2026 · Designed &amp; built by Carla del Rosario Acha</footer>
 }
 
 export default function App() {
