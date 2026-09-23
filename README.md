@@ -1,4 +1,4 @@
-# Carla Acha Portfolio
+# Carla del Rosario Acha Portfolio
 
 Personal portfolio built with React, TypeScript, Vite, React Icons, Poppins, and custom responsive CSS.
 
@@ -29,7 +29,7 @@ npm run build
 - Tech Stack uses technology icons plus names.
 - Projects: ApuLab Station, Olli, and EcoGrid only.
 - Sections: `01 PROJECTS`, `02 RESEARCH`, `03 JOURNEY`.
-- Minimal footer: `© 2026 · Designed & built by Carla Acha`.
+- Minimal footer: `© 2026 · Designed & built by Carla del Rosario Acha`.
 
 ## Before publishing
 
