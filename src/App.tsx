@@ -83,6 +83,13 @@ const journeyItems: JourneyItem[] = [
     imagePosition: 'center 48%',
   },
   {
+    title: 'ApuLab Field Study',
+    subtitle: 'School-based STEM learning experience',
+    year: '2026',
+    image: '/images/journey-apulab-classroom.webp',
+    imagePosition: 'center',
+  },
+  {
     title: 'IoT Greenhouse',
     year: '2026',
     image: '/images/journey-iot-greenhouse.webp',
