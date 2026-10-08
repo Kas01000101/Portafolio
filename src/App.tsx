@@ -386,7 +386,7 @@ function Research() {
         subtitle="Researching how technology can support learning and human-centered engineering."
       />
       <article className="paper-card research-card">
-        <a className="research-paper-image research-placeholder" href="/papers/IAC-2026-ApuLab.pdf" target="_blank" rel="noopener noreferrer" aria-label="Open the ApuLab IAC 2026 paper">
+        <a className="research-paper-image research-placeholder" href="https://iafastro.directory/iac/paper/id/117269/abstract-pdf/IAC-26,E1,IP,18,x117269.brief.pdf?2026-04-05.20:58:49" target="_blank" rel="noopener noreferrer" aria-label="Open the ApuLab IAC 2026 paper">
           <span>IAC 2026</span>
           <small>PAPER PREVIEW</small>
         </a>
@@ -397,7 +397,7 @@ function Research() {
           <p className="research-details">
             77th International Astronautical Congress · IAF Space Education and Outreach Symposium · Paper ID: 117269
           </p>
-          <a href="/papers/IAC-2026-ApuLab.pdf" className="research-button" target="_blank" rel="noopener noreferrer">READ PAPER ↗</a>
+          <a href="https://iafastro.directory/iac/paper/id/117269/abstract-pdf/IAC-26,E1,IP,18,x117269.brief.pdf?2026-04-05.20:58:49" className="research-button" target="_blank" rel="noopener noreferrer">READ PAPER ↗</a>
         </div>
         <div className="research-feature-image research-feature-placeholder" aria-hidden="true"><span>RESEARCH VISUAL</span></div>
       </article>
