@@ -378,6 +378,7 @@ function Projects() {
 }
 
 function Research() {
+  const paperUrl = '/papers/IAC-2026-ApuLab.pdf'
   return (
     <section id="research" className="section-shell content-section">
       <SectionHeading
@@ -386,20 +387,36 @@ function Research() {
         subtitle="Researching how technology can support learning and human-centered engineering."
       />
       <article className="paper-card research-card">
-        <a className="research-paper-image research-placeholder" href="/papers/IAC-2026-ApuLab.pdf" target="_blank" rel="noopener noreferrer" aria-label="Open the ApuLab IAC 2026 paper">
-          <span>IAC 2026</span>
-          <small>PAPER PREVIEW</small>
+        <a
+          className="research-paper-cover"
+          href={paperUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Read the complete ApuLab IAC 2026 research paper (17-page PDF)"
+        >
+          <img src="/images/research-apulab-paper-cover.webp" alt="First page of the ApuLab IAC 2026 research paper" loading="lazy" decoding="async" />
+          <span className="research-cover-caption">VIEW DOCUMENT <span aria-hidden="true">↗</span></span>
         </a>
         <div className="research-copy">
-          <span className="accepted-badge">ACCEPTED · IAC 2026</span>
+          <div className="research-heading-meta">
+            <span className="accepted-badge">ACCEPTED · IAC 2026</span>
+            <span className="research-format">RESEARCH PAPER <span aria-hidden="true">·</span> 17 PAGES</span>
+          </div>
           <h3>Gamified Space Education to Foster Early STEM Engagement in Girls: The ApuLab Educational Game</h3>
-          <p className="research-meta">Co-author · Accepted Paper · Penelope Alaska Berlanga Yriarte &amp; Carla del Rosario Acha Inga</p>
-          <p className="research-details">
-            77th International Astronautical Congress · IAF Space Education and Outreach Symposium · Paper ID: 117269
-          </p>
-          <a href="/papers/IAC-2026-ApuLab.pdf" className="research-button" target="_blank" rel="noopener noreferrer">READ PAPER ↗</a>
+          <p className="research-authors">Penelope Alaska Berlanga Yriarte <span aria-hidden="true">·</span> Carla del Rosario Acha Inga</p>
+          <p className="research-details">77th International Astronautical Congress · IAF Space Education and Outreach Symposium · Paper ID: 117269</p>
+          <p className="research-summary">A six-level educational game evaluated in a field study with 81 girls, examining STEM motivation alongside player experience and gameplay behaviour.</p>
+          <div className="research-bottom">
+            <div className="research-tags" aria-label="Research topics">
+              <span>SPACE EDUCATION</span>
+              <span>GIRLS IN STEM</span>
+              <span>GAME-BASED LEARNING</span>
+            </div>
+            <a href={paperUrl} className="research-button" target="_blank" rel="noopener noreferrer" aria-label="Read the complete ApuLab research paper">
+              READ FULL PAPER <span aria-hidden="true">↗</span>
+            </a>
+          </div>
         </div>
-        <div className="research-feature-image research-feature-placeholder" aria-hidden="true"><span>RESEARCH VISUAL</span></div>
       </article>
     </section>
   )
